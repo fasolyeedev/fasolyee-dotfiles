@@ -137,9 +137,9 @@ blur {
 // earlier makes niri open Xwayland before EGL is ready, which loses DRI3 and
 // forces every X11 client (including Steam) onto llvmpipe.
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "/usr/bin/noctalia"
-spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "solaar"
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "kdeconnect-app"
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "/usr/libexec/lxqt-policykit-agent"
+spawn-sh-at-startup "solaar -w hidden"
 spawn-sh-at-startup "bash /home/fasol/startup-sh/mnt.sh"
 
 recent-windows {
@@ -218,7 +218,7 @@ binds {
     Mod+F4 { spawn-sh "poweroff"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Ctrl+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
-    Mod+E { spawn-sh "nautilus"; }
+    Mod+E { spawn-sh "kitty -o confirm_os_window_close=0 sh -c yazi"; }
 
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
