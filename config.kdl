@@ -368,6 +368,10 @@ binds {
     Mod+Shift+E    { quit; }
     Ctrl+Alt+Delete { quit; }
 
+    Mod+Ctrl+W {
+        spawn-sh "noctalia msg panel-open wallpaper"
+    }
+
     Mod+Shift+P { power-off-monitors; }
     Mod+P hotkey-overlay-title="Toggle External Monitor" {
         spawn-sh "if niri msg --json outputs | jq -e --arg n HDMI-A-1 '.[$n].current_mode != null' >/dev/null; then niri msg output HDMI-A-1 off; else niri msg output HDMI-A-1 on; fi"
