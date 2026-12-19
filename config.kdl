@@ -60,7 +60,7 @@ layout {
     }
 
     border {
-        width 5
+        width 4
         active-color "#663399"
         inactive-color "#505050"
         urgent-color "#9b0000"
@@ -69,7 +69,7 @@ layout {
     shadow {
         on
         softness 10
-        spread 10
+        spread 20
         offset x=0 y=5
         color "#0007"
     }
@@ -133,9 +133,7 @@ blur {
     saturation 2
 }
 
-// Wait for niri's renderer before starting X11-capable apps.  Starting them
-// earlier makes niri open Xwayland before EGL is ready, which loses DRI3 and
-// forces every X11 client (including Steam) onto llvmpipe.
+
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "/usr/bin/noctalia"
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "kdeconnect-app"
 spawn-at-startup "/home/fasol/.local/bin/niri-ready-exec" "/usr/libexec/lxqt-policykit-agent"
@@ -149,7 +147,7 @@ recent-windows {
     highlight {
         active-color "#999999ff"
         urgent-color "#ff9999ff"
-        padding 30
+        padding 15
         corner-radius 0
     }
 
@@ -190,7 +188,7 @@ window-rule {
 }
 
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 1
     clip-to-geometry true
     draw-border-with-background false
 }
@@ -384,5 +382,6 @@ binds {
     Alt+C { spawn-sh "noctalia msg panel-toggle icefish/phone-operate:main"; }
     Alt+U { spawn-sh "noctalia msg panel-toggle nocode-96/cmd-runner:panel"; }
 }
+
 
 include "noctalia.kdl"
